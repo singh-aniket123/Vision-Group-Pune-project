@@ -1,0 +1,1301 @@
+/*** Spinner Start ***/
+/*** Spinner ***/
+#spinner {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .5s ease-out, visibility 0s linear .5s;
+    z-index: 99999;
+}
+
+#spinner.show {
+    transition: opacity .5s ease-out, visibility 0s linear 0s;
+    visibility: visible;
+    opacity: 1;
+}
+
+/*** Spinner End ***/
+
+.back-to-top {
+    position: fixed;
+    right: 30px;
+    bottom: 30px;
+    transition: 0.5s;
+    z-index: 99;
+}
+
+/*** Button Start ***/
+.btn {
+    font-weight: 600;
+    transition: .5s;
+}
+
+.btn-square {
+    width: 32px;
+    height: 32px;
+}
+
+.btn-sm-square {
+    width: 34px;
+    height: 34px;
+}
+
+.btn-md-square {
+    width: 44px;
+    height: 44px;
+}
+
+.btn-lg-square {
+    width: 56px;
+    height: 56px;
+}
+
+.btn-xl-square {
+    width: 66px;
+    height: 66px;
+}
+
+.btn-square,
+.btn-sm-square,
+.btn-md-square,
+.btn-lg-square,
+.btn-xl-square {
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: normal;
+}
+
+.btn.btn-primary {
+    border: none;
+}
+
+.btn.btn-primary:hover {
+    background: var(--bs-secondary);
+}
+
+.btn.btn-secondary {
+    color: var(--bs-white);
+    border: none;
+
+}
+
+.btn.btn-secondary:hover {
+    background: var(--bs-primary);
+}
+
+/*** Topbar Start ***/
+.topbar {
+    padding: 2px 10px 2px 20px;
+    background: var(--bs-primary);
+}
+
+/*** Topbar End ***/
+
+/*** Navbar ***/
+.sticky-top {
+    transition: 1s;
+}
+
+.navbar .navbar-nav .nav-item.nav-link,
+.navbar .navbar-nav .nav-link {
+    color: var(--bs-dark);
+}
+
+.navbar .navbar-nav .nav-link {
+    position: relative;
+    padding: 10px;
+    font-weight: 400;
+    font-family: "Playfair Display", serif;
+    font-size: 17px;
+    transition: .5s;
+    z-index: 99;
+}
+
+.navbar .navbar-nav .nav-item {
+    margin: 0 5px;
+}
+
+.navbar .navbar-nav .nav-item::before,
+.navbar .navbar-nav .nav-item::after {
+    content: "";
+    width: 0;
+    height: 0;
+    position: absolute;
+    border: 2px solid var(--bs-secondary);
+    opacity: 0;
+    transition: 0.5s;
+    z-index: 2 !important;
+}
+
+.navbar .navbar-nav .nav-item::before {
+    top: 0;
+    left: 0;
+    border-bottom: 0;
+    border-right: 0;
+}
+
+.navbar .navbar-nav .nav-item::after {
+    bottom: 0;
+    right: 0;
+    border-top: 0;
+    border-left: 0;
+}
+
+.navbar .navbar-nav .nav-item:hover::after,
+.navbar .navbar-nav .nav-item:hover::before,
+.navbar .navbar-nav .nav-item.active::after,
+.navbar .navbar-nav .nav-item.active::before {
+    width: 50%;
+    height: 50%;
+    opacity: 1;
+}
+
+.navbar .navbar-nav .nav-link:hover,
+.navbar .navbar-nav .nav-link.active,
+.sticky-top .navbar .navbar-nav .nav-link:hover,
+.sticky-top .navbar .navbar-nav .nav-link.active {
+    color: var(--bs-secondary) !important;
+}
+
+.navbar .dropdown-toggle::after {
+    border: none;
+    content: "\f107" !important;
+    font-family: "Font Awesome 5 Free";
+    font-weight: 600;
+    vertical-align: middle;
+}
+
+.navbar .navbar-toggler {
+    padding: 8px 15px;
+    color: var(--bs-dark);
+    background: var(--bs-secondary);
+}
+
+.nav-bar .navbar-toggler {
+    color: var(--bs-dark);
+    box-shadow: none !important;
+}
+
+.navbar .nav-item:hover .dropdown-menu {
+    transform: rotateX(0deg);
+    visibility: visible;
+    background: var(--bs-light);
+    transition: .5s;
+    opacity: 1;
+}
+
+.navbar .nav-item .dropdown-menu {
+    background: var(--bs-light);
+    transition: 0.5s;
+}
+
+.navbar .nav-item .dropdown-menu .dropdown-item {
+    transition: 0.5s;
+}
+
+.dropdown .dropdown-menu .dropdown-item:hover,
+.dropdown .dropdown-menu .dropdown-item.active {
+    background: var(--bs-secondary);
+    color: var(--bs-white);
+}
+
+@media (min-width: 992px) {
+    .navbar .nav-item .dropdown-menu {
+        display: block;
+        visibility: hidden;
+        top: 100%;
+        margin-top: 15% !important;
+        transform: rotateX(-75deg);
+        transform-origin: 0 0;
+        border: 0;
+        transition: .5s;
+        opacity: 0;
+        z-index: 9;
+    }
+}
+
+@media (max-width: 991px) {
+    .navbar .nav-item .dropdown-menu {
+        position: relative;
+        margin-top: 0;
+        transition: 0.5s;
+    }
+
+    .navbar .navbar-nav .nav-item::after,
+    .navbar .navbar-nav .nav-item::before {
+        display: none;
+    }
+
+    .navbar .navbar-nav .nav-item:hover::after,
+    .navbar .navbar-nav .nav-item:hover::before,
+    .navbar .navbar-nav .nav-item.active::after,
+    .navbar .navbar-nav .nav-item.active::before {
+        display: none;
+
+    }
+
+    .navbar .navbar-nav .nav-link {
+        padding: 12px 0;
+    }
+
+    .navbar .navbar-nav .nav-item {
+        margin: 0;
+    }
+
+    .navbar .navbar-nav .nav-item.nav-link {
+        padding: 12px 0;
+    }
+}
+
+/*** Navbar End ***/
+
+/* Navbar & Hero - responsive tweaks so logo doesn't push toggler to next line */
+@media (max-width: 991px) {
+    .navbar {
+        padding-left: 14px;
+        padding-right: 14px;
+        padding-top: 8px;
+        padding-bottom: 8px;
+        flex-wrap: nowrap;
+        align-items: center;
+    }
+
+    .navbar-brand {
+        padding-right: 0;
+        margin-right: 8px;
+        display: flex;
+        align-items: center;
+    }
+
+    .navbar-brand img {
+        width: auto !important;
+        max-width: 195px !important;
+        height: 80px !important;
+        object-fit: contain;
+        display: block;
+    }
+
+    /* push toggler to the far right */
+    .navbar .navbar-toggler {
+        margin-left: auto;
+    }
+}
+
+@media (max-width: 576px) {
+    .navbar-brand img {
+        max-width: 180px !important;
+        height: 70px !important;
+    }
+
+    .navbar .navbar-toggler {
+        padding: 6px 10px;
+    }
+
+    .navbar .navbar-nav .nav-link {
+        font-size: 14px;
+        padding: 8px 6px;
+    }
+}
+
+/* Collapsed navbar should be a full-width left-aligned vertical menu on small screens */
+@media (max-width: 991px) {
+    .navbar-collapse {
+        width: 100%;
+        left: 0;
+        top: auto;
+    }
+
+    /* When collapsed (show), place it below the navbar and make it full width */
+    .navbar-collapse.collapse:not(.show) {
+        display: none;
+    }
+
+    .navbar-collapse.collapse.show {
+        display: block !important;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--bs-light);
+        padding: 8px 0;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+        z-index: 9;
+    }
+
+    .navbar .navbar-nav {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+    }
+
+    .navbar .navbar-nav .nav-item {
+        width: 100%;
+    }
+
+    .navbar .navbar-nav .nav-link {
+        width: 100%;
+        padding: 12px 18px;
+        text-align: left;
+        color: var(--bs-primary);
+    }
+
+    .navbar .nav-item .dropdown-menu {
+        position: static;
+        box-shadow: none;
+        background: transparent;
+    }
+
+    .navbar .nav-item .dropdown-menu .dropdown-item {
+        padding-left: 36px;
+    }
+}
+
+/* Spacing and smooth reveal for collapsed navbar on small screens */
+@media (max-width: 991px) {
+    .navbar-collapse.collapse.show {
+        /* ensure we can animate inner items */
+        overflow: hidden;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .navbar-collapse .navbar-nav {
+        opacity: 0;
+        transform: translateY(-8px);
+        transition: opacity .32s ease, transform .32s ease;
+    }
+
+    .navbar-collapse.collapse.show .navbar-nav {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .navbar .navbar-nav .nav-link {
+        padding: 14px 20px !important;
+        font-size: 16px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+        color: var(--bs-dark) !important;
+    }
+
+    .navbar .navbar-nav .nav-item+.nav-item {
+        margin-top: 6px;
+    }
+
+    .navbar .navbar-nav .nav-link:hover {
+        background: rgba(0, 0, 0, 0.02);
+        color: var(--bs-secondary) !important;
+    }
+
+    /* Slight animation delay so items feel staggered */
+    .navbar-collapse.collapse.show .navbar-nav .nav-item:nth-child(1) {
+        transition-delay: 0.02s;
+    }
+
+    .navbar-collapse.collapse.show .navbar-nav .nav-item:nth-child(2) {
+        transition-delay: 0.04s;
+    }
+
+    .navbar-collapse.collapse.show .navbar-nav .nav-item:nth-child(3) {
+        transition-delay: 0.06s;
+    }
+
+    .navbar-collapse.collapse.show .navbar-nav .nav-item:nth-child(4) {
+        transition-delay: 0.08s;
+    }
+
+    .navbar-collapse.collapse.show .navbar-nav .nav-item:nth-child(5) {
+        transition-delay: 0.10s;
+    }
+
+    .navbar-collapse.collapse.show .navbar-nav .nav-item:nth-child(6) {
+        transition-delay: 0.12s;
+    }
+}
+
+/* ** Single Page Hero Header Start ***/
+.bg-breadcrumb {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(rgba(0, 18, 72, 0.7), rgba(0, 18, 72, 0.7)), url(../img/banner-1.png);
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    padding: 200px 0;
+    min-height: auto;
+}
+
+.bg-breadcrumb .breadcrumb {
+    position: relative;
+}
+
+.bg-breadcrumb .breadcrumb .breadcrumb-item a {
+    color: var(--bs-white);
+}
+
+/*** Single Page Hero Header End ** */
+
+/*** Single Page Residential Hero Header Start ***/
+.bg-Residential {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(rgba(0, 18, 72, 0.7), rgba(0, 18, 72, 0.7)), url(../img/bg-residential.png);
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    padding: 200px 0;
+    min-height: auto;
+}
+
+.bg-Residential .breadcrumb {
+    position: relative;
+}
+
+.bg-Residential .breadcrumb .breadcrumb-item a {
+    color: var(--bs-white);
+}
+
+/*** Single Page Residential Hero Header End ***/
+
+/*** Single Page Gallery Hero Header Start ***/
+.bg-gallery {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(rgba(0, 18, 72, 0.7), rgba(0, 18, 72, 0.7)), url(../img/bg-gallery.png);
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    padding: 200px 0;
+    min-height: auto;
+}
+
+/* Make hero/bg images fit and scale better on smaller screens */
+@media (max-width: 991px) {
+
+    .bg-breadcrumb,
+    .bg-Residential,
+    .bg-gallery {
+        /* reduce vertical padding so hero height shrinks on tablets */
+        padding: 120px 0;
+        min-height: 360px;
+        background-position: center center;
+        background-size: cover;
+    }
+}
+
+@media (max-width: 576px) {
+
+    .bg-breadcrumb,
+    .bg-Residential,
+    .bg-gallery {
+        /* mobile: use viewport-relative height and tighter padding */
+        padding: 80px 0;
+        min-height: 260px;
+        background-position: center top;
+        background-size: cover;
+    }
+
+    .bg-gallery {
+        background-position: left center !important;
+        background-size: 850px 100% !important;
+        background-repeat: no-repeat !important;
+    }
+
+    .bg-breadcrumb .container {
+        padding-top: 6px;
+        padding-bottom: 6px;
+    }
+
+    .bg-breadcrumb h4.display-6 {
+        font-size: 1.25rem;
+    }
+}
+
+@media screen and (max-width: 425px) {
+    .bg-gallery {
+        background-position: left center !important;
+        background-size: 1000px 100% !important;
+        background-repeat: no-repeat !important;
+    }
+}
+
+/* For small devices show left-focused bg image on Residential pages */
+@media (max-width: 576px) {
+    .bg-Residential {
+        /* use cover and left-centre focus so the building fills the header area */
+        background-size: cover !important;
+        background-position: center left !important;
+        background-repeat: no-repeat !important;
+        min-height: 300px !important;
+        padding: 50px 0 !important;
+    }
+
+    .bg-Residential .container {
+        padding-top: 8px;
+        padding-bottom: 8px;
+    }
+
+    .bg-Residential h4.display-6 {
+        font-size: 1.15rem;
+    }
+}
+
+
+.bg-gallery .breadcrumb {
+    position: relative;
+}
+
+.bg-gallery .breadcrumb .breadcrumb-item a {
+    color: var(--bs-white);
+}
+
+/*** Single Page Gallery Hero Header End ***/
+
+/*** Carousel Start ***/
+.carousel .carousel-inner .carousel-item {
+    position: relative;
+    overflow: hidden;
+    height: 100vh;
+}
+
+
+
+/* Desktop: ensure images cover the full viewport height */
+@media (min-width: 992px) {
+    .carousel .carousel-inner .carousel-item img {
+        height: 100%;
+        width: 100%;
+        object-fit: cover;
+    }
+}
+
+/* Tablet / small laptop: use viewport-relative heights so images scale proportionally */
+@media (max-width: 991px) {
+    .carousel .carousel-inner .carousel-item {
+        height: 70vh;
+    }
+
+    .carousel .carousel-inner .carousel-item img {
+        height: 70vh;
+        width: 100%;
+        object-fit: cover;
+    }
+
+    .carousel .carousel-inner .carousel-item .carousel-caption {
+        padding: 0 20px;
+    }
+
+    .carousel-item .carousel-caption h1 {
+        font-size: 40px;
+    }
+
+    .carousel-item .carousel-caption p.fs-5 {
+        font-size: 18px;
+    }
+}
+
+/* Mobile: smaller font sizes and shorter carousel height */
+@media (max-width: 576px) {
+    .carousel .carousel-inner .carousel-item {
+        height: 60vh;
+    }
+
+    .carousel .carousel-inner .carousel-item img {
+        height: 60vh;
+        width: 100%;
+        object-fit: cover;
+    }
+
+    .carousel-item .carousel-caption {
+        text-align: center;
+        padding: 0 12px;
+    }
+
+    .carousel-item .carousel-caption h1 {
+        font-size: 22px;
+        line-height: 1.05;
+        margin-bottom: .5rem;
+    }
+
+    .carousel-item .carousel-caption p.fs-5,
+    .carousel-item .carousel-caption p {
+        font-size: 14px;
+    }
+
+    .carousel .carousel-indicators {
+        margin-bottom: 16px;
+    }
+
+    .carousel .carousel-indicators li {
+        margin-right: 12px !important;
+        width: 8px;
+        height: 8px;
+    }
+}
+
+.carousel .carousel-inner .carousel-item::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, .5);
+    z-index: 1;
+}
+
+.carousel .carousel-inner .carousel-item .carousel-caption {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 20px;
+    z-index: 2;
+}
+
+/* Allow pointer events to pass through the caption overlay so controls remain clickable */
+.carousel .carousel-inner .carousel-item .carousel-caption {
+    pointer-events: none;
+}
+
+.carousel .carousel-inner .carousel-item .carousel-caption h1,
+.carousel .carousel-inner .carousel-item .carousel-caption p,
+.carousel .carousel-inner .carousel-item .carousel-caption a {
+    pointer-events: auto;
+}
+
+/* Ensure control buttons are above the caption overlay */
+.carousel .carousel-control-prev,
+.carousel .carousel-control-next {
+    z-index: 5;
+}
+
+/* Ensure control icon spans accept clicks */
+.carousel .carousel-control-prev .carousel-control-prev-icon,
+.carousel .carousel-control-next .carousel-control-next-icon {
+    pointer-events: auto;
+}
+
+.carousel .carousel-indicators {
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent !important;
+    z-index: 5;
+}
+
+.carousel .carousel-indicators li,
+.carousel .carousel-indicators li,
+.carousel .carousel-indicators li {
+    margin-right: 30px !important;
+    width: 10px;
+    height: 10px;
+    border: 6px solid var(--bs-secondary);
+    background: var(--bs-white);
+    transition: 0.5s;
+}
+
+.carousel .carousel-indicators li.active {
+    border: 10px solid var(--bs-primary);
+}
+
+.carousel .carousel-control-prev,
+.carousel .carousel-control-next {
+    background: transparent;
+}
+
+.carousel .carousel-control-prev .carousel-control-prev-icon {
+    position: absolute;
+    left: 0;
+    padding: 25px 30px;
+    background: var(--bs-primary);
+
+}
+
+.carousel .carousel-control-next .carousel-control-next-icon {
+    position: absolute;
+    right: 0;
+    padding: 25px 30px;
+    background: var(--bs-primary);
+
+}
+
+.carousel .carousel-control-prev .carousel-control-prev-icon:hover,
+.carousel .carousel-control-next .carousel-control-next-icon:hover {
+    background: var(--bs-secondary);
+    color: var(--bs-white);
+}
+
+/*** Carousel End ***/
+
+/* Make carousel prev/next controls smaller on narrow screens */
+@media (max-width: 991px) {
+
+    .carousel .carousel-control-prev .carousel-control-prev-icon,
+    .carousel .carousel-control-next .carousel-control-next-icon {
+        padding: 8px 10px !important;
+        width: 40px !important;
+        height: 40px !important;
+        border-radius: 50% !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+
+    .carousel .carousel-control-prev .carousel-control-prev-icon i,
+    .carousel .carousel-control-next .carousel-control-next-icon i {
+        font-size: 1rem !important;
+    }
+}
+
+@media (max-width: 576px) {
+
+    .carousel .carousel-control-prev .carousel-control-prev-icon,
+    .carousel .carousel-control-next .carousel-control-next-icon {
+        padding: 4px 6px !important;
+        width: 34px !important;
+        height: 34px !important;
+        border-radius: 50% !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        background: rgba(0, 0, 0, 0.35) !important;
+    }
+
+    .carousel .carousel-control-prev .carousel-control-prev-icon i,
+    .carousel .carousel-control-next .carousel-control-next-icon i {
+        font-size: 0.8rem !important;
+    }
+
+    /* indicators smaller */
+    .carousel .carousel-indicators {
+        margin-bottom: 8px;
+    }
+
+    .carousel .carousel-indicators li {
+        margin-right: 8px !important;
+        width: 6px !important;
+        height: 6px !important;
+        border: 3px solid var(--bs-secondary) !important;
+        background: var(--bs-white) !important;
+    }
+
+    .carousel .carousel-indicators li.active {
+        border: 6px solid var(--bs-primary) !important;
+    }
+}
+
+
+/*** About Start ***/
+.about .about-item-content-img {
+    border: 4px solid;
+    border-color: var(--bs-secondary) var(--bs-primary) var(--bs-primary) var(--bs-secondary);
+}
+
+.about .about-item-image {
+    position: relative;
+    background: var(--bs-light);
+     background-image: url(..//img-All/img-Industrial/Industrial-4.png); 
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    z-index: 1;
+}
+
+.about .about-item-image .img-1 {
+     margin-bottom: 250px; 
+    margin-right: 0;
+    border: 4px solid;
+    border-color: var(--bs-secondary) var(--bs-light) var(--bs-light) var(--bs-secondary);
+    z-index: 3;
+}
+
+
+.about .about-item-image .img-2 {
+    margin-top: 250px; 
+    margin-left: 0;
+    border: 4px solid;
+    border-color: var(--bs-light) var(--bs-secondary) var(--bs-secondary) var(--bs-light); 
+    z-index: 3;
+}
+
+.about .about-item-image::before {
+    width: 55%;
+    height: 55%;
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 2px solid;
+    border-style: dotted;
+    border-color: var(--bs-white);
+    background: var(--bs-primary);
+    z-index: 2;
+}
+
+.about .about-item-image .about-item-image-content {
+    width: 30%;
+    height: 30%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--bs-secondary);
+    border: 4px solid var(--bs-primary);
+    opacity: 0.9;
+    z-index: 4;
+}
+
+.about .about-item-image .about-item-image-effect {
+    position: absolute;
+    top: 0;
+    right: 0;
+}
+
+/*** About End ***/
+
+/*** Our Projects Start ***/
+
+.project .project-item-image .img-1 {
+    border: 3px solid;
+    border-color: var(--bs-primary);
+    border-radius: 30px;
+    transition: 0.5s;
+}
+
+.project .project-item-image .img-1:hover {
+    border-color: var(--bs-secondary);
+    transform: scale(1.05);
+}
+
+/*** Our Projects End ***/
+
+/*** Features Start ***/
+.feature .feature-item {
+    position: relative;
+    transition: 0.5s;
+}
+
+.feature .feature-item:hover {
+    background: var(--bs-white);
+    border: 1px solid transparent;
+    box-shadow: 0 0 45px rgba(0, 0, 0, .1);
+}
+
+.feature .feature-item:hover a {
+    transition: 0.5s;
+}
+
+.feature .feature-item:hover a:hover {
+    color: var(--bs-secondary);
+}
+
+.feature .feature-item .feature-img img {
+    border: transparent;
+    transition: 0.5s;
+}
+
+.feature .feature-item:hover .feature-img img {
+    border: 1px solid var(--bs-secondary);
+}
+
+/*** Features End ***/
+
+/*** Services Start ***/
+.service .service-item {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+    transition: 0.5s;
+    z-index: 1;
+}
+
+.service .service-item .service-img img {
+    transition: 0.5s;
+}
+
+.service .service-item:hover .service-img img {
+    transform: scale(1.2);
+}
+
+.service .service-item::after {
+    content: "";
+    width: 100%;
+    height: 0;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transition: 0.5s;
+    z-index: 2;
+}
+
+.service .service-item:hover:after {
+    height: 100%;
+    background: rgba(0, 0, 0, .4);
+}
+
+.service .service-item .service-content {
+    position: absolute;
+    width: 100%;
+    height: auto;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    transition: 0.5s;
+    opacity: 0;
+    z-index: 3;
+}
+
+.service .service-item:hover .service-content {
+    opacity: 1;
+}
+
+.service .service-item:hover .service-content a.fs-4 {
+    color: var(--bs-white);
+    transition: 0.5s;
+}
+
+.service .service-item:hover .service-content a.fs-4:hover {
+    color: var(--bs-secondary);
+}
+
+.service .service-item .service-title {
+    position: absolute;
+    width: 100%;
+    height: 80px;
+    bottom: 0;
+    right: 0;
+    background: var(--bs-light);
+    display: flex;
+    transition: 0.5s;
+    z-index: 3;
+}
+
+.service .service-item:hover .service-title {
+    margin-right: -100%;
+}
+
+/*** Services End ***/
+
+/*** Blog Start ***/
+.blog .blog-item .blog-img {
+    position: relative;
+    overflow: hidden;
+}
+
+.blog .blog-item .blog-img img {
+    transition: 0.5s;
+}
+
+.blog .blog-item:hover .blog-img img {
+    transform: scale(1.2);
+}
+
+.blog .blog-item .blog-content {
+    box-shadow: 0 0 45px rgba(0, 0, 0, .08);
+}
+
+.blog .blog-item .blog-content a {
+    transition: 0.5s;
+}
+
+.blog .blog-item:hover .blog-content a:hover {
+    color: var(--bs-secondary);
+}
+
+/*** Blog End ***/
+
+/*** Gallry Start ***/
+
+.gallery-container {
+    max-width: 1100px;
+
+}
+
+.nav-pills .nav-link {
+    color: var(--bs-white);
+    background: var(--bs-secondary);
+    border: 1px solid #ddd;
+    padding: 10px 22px;
+    font-weight: 600;
+    margin: 5px;
+    transition: .3s;
+}
+
+.nav-pills .nav-link.active,
+.nav-pills .nav-link:hover {
+    background: var(--bs-primary);
+    color: var(--bs-white);
+}
+
+.gallery-card {
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .08);
+    transition: .4s;
+
+    cursor: pointer;
+    display: block;
+}
+
+.lg-backdrop{
+    background:rgba(0,0,0,.92);
+}
+
+.lg-outer .lg-sub-html h5, .lg-outer .lg-sub-html p{
+    color:#fff !important;
+}
+
+.lg-outer .lg-sub-html {
+    bottom: 60px !important;
+    padding-bottom: 10px;
+} 
+
+.lg-outer .lg-thumb-outer {
+    margin-top: 2px;
+}
+
+
+.gallery-card:hover {
+    transform: translateY(-8px);
+}
+
+.gallery-img {
+    width: 100%;
+    height: 250px;
+    display: block;
+    transition: .5s;
+}
+
+.gallery-card:hover .gallery-img {
+    transform: scale(1.02);
+}
+
+.gallery-tag {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: var(--bs-primary);
+    color: var(--bs-white);
+    padding: 6px 14px;
+    border-radius: 30px;
+    z-index: 2;
+    font-size: 13px;
+}
+
+.gallery-overlay {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    padding: 20px;
+    color: var(--bs-white) !important;
+    background: linear-gradient(to top, rgba(0, 0, 0, .9), transparent);
+    transform: translateY(100%);
+    transition: .4s;
+    z-index: 2;
+}
+
+.gallery-overlay h5 {
+    color: var(--bs-white) !important;
+}
+
+.gallery-card:hover .gallery-overlay {
+    transform: translateY(0);
+}
+
+/* Gallery Item */
+.filter-item {
+    opacity: 0;
+    transform: translateY(25px) scale(0.96);
+    transition:
+        opacity 0.45s ease,
+        transform 0.45s ease;
+    will-change: opacity, transform;
+}
+
+/* Visible State */
+.filter-item.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* Hidden State */
+.filter-item.hide {
+    opacity: 0;
+    transform: translateY(25px) scale(0.96);
+    pointer-events: none;
+}
+
+/*** Gallery End ***/
+
+/*** Contact Start ***/
+.contact .contact-map {
+    position: relative;
+    overflow: hidden;
+    padding: 20px;
+    z-index: 1;
+}
+
+.contact .contact-map::before {
+    content: "";
+    width: 70%;
+    height: 70%;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    background: var(--bs-primary);
+    z-index: -1;
+}
+
+.contact .contact-map::after {
+    content: "";
+    width: 70%;
+    height: 70%;
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: var(--bs-secondary);
+    z-index: -1;
+}
+
+/*** Contact End ***/
+
+/*** Contact Mail break Start ***/
+@media (max-width: 272px) {
+    .Connect {
+        word-break: break-all;
+    }
+}
+
+/*** Contact Mail break End ***/
+
+/*** Footer Start ***/
+.footer {
+    background: linear-gradient(rgba(0, 18, 72, 0.9), rgba(0, 18, 72, 1));
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.footer .footer-item a {
+    line-height: 35px;
+    color: rgb(153, 153, 153);
+    transition: 0.5s;
+}
+
+.footer .footer-item p {
+    line-height: 35px;
+}
+
+.footer .footer-item a:hover {
+    letter-spacing: 1px;
+    color: var(--bs-secondary);
+}
+
+.footer .footer-item .footer-btn a,
+.footer .footer-item .footer-btn a i {
+    transition: 0.5s;
+}
+
+.footer .footer-item .footer-btn a:hover {
+    background: var(--bs-white);
+}
+
+.footer .footer-item .footer-btn a:hover i {
+    color: var(--bs-primary) !important;
+}
+
+/*** Footer End ***/
+
+/*** About list Start ***/
+
+.about-item-content .about-list a {
+    transition: 0.5s;
+}
+
+.about-item-content .about-list a:hover {
+    color: var(--bs-secondary);
+    letter-spacing: 1px;
+}
+
+/*** About list End ***/
+
+/*** About page Cards start ***/
+.project-card {
+    transition: all 0.35s ease;
+    cursor: pointer;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0,0,0,.15) !important;
+    background: var(--bs-secondary);
+}
+
+.project-card:hover h5,
+.project-card:hover i {
+    color: #fff !important;
+}
+
+.project-card i {
+    transition: .3s;
+}
+
+.project-card h5 {
+    transition: .3s;
+    margin-bottom: 0;
+}
+/*** About page Cards end ***/
+
+/*** copyright Start ***/
+.copyright {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    background: var(--bs-dark);
+}
+
+/*** copyright end ***/
+
+/* Fix: enforce smaller carousel caption fonts on smaller screens (higher specificity)
+   Use !important to override Bootstrap utility classes when necessary */
+@media (max-width: 991px) {
+
+    .carousel .carousel-inner .carousel-item .carousel-caption h1.display-1,
+    .carousel .carousel-inner .carousel-item .carousel-caption h1 {
+        font-size: 36px !important;
+        line-height: 1.05 !important;
+    }
+
+    .carousel .carousel-inner .carousel-item .carousel-caption p.fs-5,
+    .carousel .carousel-inner .carousel-item .carousel-caption p {
+        font-size: 18px !important;
+    }
+}
+
+@media (max-width: 576px) {
+
+    .carousel .carousel-inner .carousel-item .carousel-caption h1.display-1,
+    .carousel .carousel-inner .carousel-item .carousel-caption h1 {
+        font-size: 20px !important;
+        line-height: 1.05 !important;
+        margin-bottom: .5rem !important;
+    }
+
+    .carousel .carousel-inner .carousel-item .carousel-caption p.fs-5,
+    .carousel .carousel-inner .carousel-item .carousel-caption p {
+        font-size: 13px !important;
+    }
+
+    .carousel .carousel-inner .carousel-item .carousel-caption {
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+    }
+}
